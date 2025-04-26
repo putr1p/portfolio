@@ -5,16 +5,18 @@
         <div class="experience-card" {% if experience.url == url %} data-current="current item"{% endif %}>
           <h4>
             <a class="experience-card__title" href="{{ experience.url | url }}">
-              {% if experience.data.emoji %}
-                <span class="experience-card__emoji">{{ experience.data.emoji }}</span>
-              {% endif %}
               {% if experience.data.title %}
                 {{ experience.data.title }}
               {% else %}
                 Untitled
               {% endif %}
             </a>
-          </h4>
+            </h4>
+            <h5>
+            {% if experience.data.company %}
+                <span class="experience-company">{{ experience.data.company }}</span>
+              {% endif %}
+          </h5>
           {% if experience.data.summary %}
             <p>
               {{ experience.data.summary }}

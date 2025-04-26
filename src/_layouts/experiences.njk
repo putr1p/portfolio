@@ -13,7 +13,7 @@ section: experiences
 
   {{ layoutContent | safe }}
 
-  {# Projects #}
+  {# Experiences #}
   {% from "macros/experiencelist.njk" import experiencelist %}
   {{ experiencelist(experiences = collections.experience | reverse) }}
 </div>
