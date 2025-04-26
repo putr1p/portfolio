@@ -24,7 +24,6 @@ I 'm interested in Cybersecurity and am constantly trying to learn new things ab
 
 * How to influence and educate developers on security best practices. 
 * D﻿ata Protection and creating security practices around how to safeguard data. 
-*
 
 
 
