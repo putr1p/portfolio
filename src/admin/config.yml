@@ -82,6 +82,25 @@ collections:
         }
       - { label: "Tags", name: "tags", widget: "list", default: ["post"] }
 
+  # Experiences
+  - name: "experience"
+    label: "experience"
+    folder: "src/experience"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Emoji", name: "emoji", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - {
+          label: "Meta Description",
+          name: "metaDescription",
+          widget: "text",
+          required: false,
+        }
+      - { label: "Tags", name: "tags", widget: "list", default: ["post"] }
   # Pages
   - name: "pages"
     label: "Page"
