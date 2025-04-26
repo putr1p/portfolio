@@ -10,7 +10,7 @@ eleventyNavigation:
 ---
 ### Who am I? 
 
-I﻿'m Poojil Tripathi, a computer engineer who loves to code and do security stuff when I can. 
+I'm Poojil Tripathi, a computer engineer who loves to code and do security stuff when I can. 
 
 ### What do I do?
 
@@ -23,15 +23,19 @@ I 'm interested in Cybersecurity and am constantly trying to learn new things ab
 ### Interest Areas
 
 * How to influence and educate developers on security best practices. 
-* D﻿ata Protection and creating security practices around how to safeguard data. 
+* Data Protection and creating security practices around how to safeguard data. 
 
 
 
 ### Hobbies
 
-* W﻿orking out 
-* R﻿unning
-* W﻿atching Cricket & F1
-* R﻿ead analysis /analyze data from my favorite sports when I can.
+* Working out 
+* Running
+* Watching Cricket & F1
+* Read analysis /analyze data from my favorite sports when I can.
+* Music
 
 
+### Socials
+
+(coming soon)
