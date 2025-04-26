@@ -2,9 +2,8 @@
 title: Raspberry Pi Home Automation System
 emoji: 🏠
 date: 2025-04-26T20:17:26.306Z
-summary: "Bachelors Project in third year of my bachelors degree. "
-tags:
-  - post
+summary: "Bachelors Project in third year of my engineering. "
+
 ---
 Used Raspberry Pi with raspberry pi camera module to create a doorbell system. 
 

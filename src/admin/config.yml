@@ -85,7 +85,7 @@ collections:
   # Experiences
   - name: "experience"
     label: "Experience"
-    folder: "src/experience"
+    folder: "src/experiences"
     create: true
     slug: "{{slug}}"
     fields:
