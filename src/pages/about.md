@@ -2,7 +2,7 @@
 title: About Me
 subtitle: ""
 metaDescription: This page is all about me
-date: 2017-01-01T00:00:00.000Z
+date: 2025-04-26
 permalink: /about/index.html
 eleventyNavigation:
   key: About
