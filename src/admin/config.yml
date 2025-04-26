@@ -171,6 +171,29 @@ collections:
               - { label: "Key", name: "key", widget: "string" }
               - { label: "Order", name: "order", widget: "number", default: 0 }
 
+      #Experiences Page
+      - label: "Experiences Page"
+        name: "experiences"
+        file: "src/pages/experiences.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: Subtitle, name: subtitle, widget: string, required: false }
+          - { label: "Body", name: "body", widget: "markdown", required: false }
+          - {
+              label: "Meta Description",
+              name: "metaDescription",
+              widget: "text",
+              required: false,
+            }
+          - { label: "Publish Date", name: "date", widget: "datetime" }
+          - { label: "Permalink", name: "permalink", widget: "string" }
+          - label: "Navigation" # https://www.11ty.dev/docs/plugins/navigation/
+            name: "eleventyNavigation"
+            widget: "object"
+            fields:
+              - { label: "Key", name: "key", widget: "string" }
+              - { label: "Order", name: "order", widget: "number", default: 0 }
+
       # Contact Page
       - label: "Contact Page"
         name: "contact"

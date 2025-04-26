@@ -32,6 +32,14 @@ section: home
   {% from "macros/projectlist.njk" import projectlist %}
   {{ projectlist(projects = collections.project | reverse) }}
 
+{# Experiencess #}
+  <div class="list-header">
+    <h2 class="list-header__title">Experiences</h2>
+    <a class="btn btn--outline btn--sm" href="/experiences">View All</a>
+  </div>
+  {% from "macros/experiencelist.njk" import experiencelist %}
+  {{ experiencelist(experience = collections.experience | reverse) }}
+
   {# Articles #}
   <div class="list-header">
     <h2 class="list-header__title">Articles</h2>

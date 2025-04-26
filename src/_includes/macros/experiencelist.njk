@@ -1,0 +1,37 @@
+{% macro experiencelist(experiences) %}
+  <section>
+    <div class="experience-grid">
+      {% for experience in experiences %}
+        <div class="experience-card" {% if experience.url == url %} data-current="current item"{% endif %}>
+          <h4>
+            <a class="experience-card__title" href="{{ experience.url | url }}">
+              {% if experience.data.emoji %}
+                <span class="experience-card__emoji">{{ experience.data.emoji }}</span>
+              {% endif %}
+              {% if experience.data.title %}
+                {{ experience.data.title }}
+              {% else %}
+                Untitled
+              {% endif %}
+            </a>
+          </h4>
+          {% if experience.data.summary %}
+            <p>
+              {{ experience.data.summary }}
+            </p>
+          {% endif %}
+          {% if experience.data.tags %}
+            <p class="tag-list">
+              {% for tag in experience.data.tags %}
+                {%- if tag != "experience" -%}
+                  {% set tagUrl %}/experience-tags/{{ tag }}/{% endset %}
+                <a class="experience-card__tag tag" href="{{ tagUrl | url }}" rel="tag">{{ tag }}</a>
+                {%- endif -%}
+              {% endfor %}
+            </p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endmacro %}
