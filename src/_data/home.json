@@ -1,6 +1,6 @@
 {
-  "title": "Fernfolio",
-  "image": "/src/assets/img/fern-in-hand.jpeg",
+  "title": "Poojil Tripathi",
+  "image": "/src/assets/img/profile_photo.jpg",
   "image_alt": "Fern in hand",
-  "body": "The super simple portfolio template built with [Eleventy](https://www.11ty.dev/) and [Netlify CMS](https://www.netlifycms.org/)."
+  "body": "Computer engineer focused on cybersecurity, generative AI, and software development. I enjoy creating secure, intelligent systems that push the boundaries of technology and solve real-world problems.\n\nCurrently, I work as a Solutions Architect at AWS with the Enterprise Greenfield team, helping customers design and optimize their cloud solutions. I also specialize in security initiatives, advising both my team and customers on data protection best practices."
 }
