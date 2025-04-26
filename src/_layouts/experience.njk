@@ -4,10 +4,16 @@ section: experience
 ---
 <div class="page-container">
   <h1>
-    {% if emoji %}
-      <span class="experience-card__emoji">{{ emoji }}</span>
+    {{title}}
+  </h1>
+  <h3>
+    {% if company %}
+      <span class="experience-card__company">{{ company }}</span>
     {% endif %}
-    {{title}}</h1>
+
+    
+
+  </h3>
   <hr/>
   {{ layoutContent | safe }}
   <nav>
