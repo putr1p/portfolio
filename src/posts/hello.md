@@ -5,4 +5,4 @@ summary: "Sample Blog from Netlify CMS. "
 tags:
   - post
 ---
-F﻿irst blog from the Netlify CMS.
+First blog from the Netlify CMS.
