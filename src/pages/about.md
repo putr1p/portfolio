@@ -10,7 +10,7 @@ eleventyNavigation:
 ---
 ### Who am I? 
 
-I'm Poojil Tripathi, a computer engineer who loves to code and do security stuff when I can. 
+I'm Poojil Tripathi, a computer engineer who loves to code and security. 
 
 ### What do I do?
 
