@@ -41,7 +41,7 @@ section: home
   </div>
   {% from "macros/experiencelist.njk" import experiencelist %}
   {{ experiencelist(
-    experiences = collections.experience
+    experiences = collections.experience | reverse
     ) }}
 
   {# Articles #}

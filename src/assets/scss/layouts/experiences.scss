@@ -72,3 +72,16 @@
 
   padding: 0%;
 }
+
+.experience-date{
+  color: var(--color-text);
+
+  :root[data-theme="dark"] & {
+    color: var(--color-title-dark);
+
+    &:hover {
+      color: var(--color-link-dark);
+      border-color: var(--color-link-dark);
+    }
+  }
+}
