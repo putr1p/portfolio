@@ -12,3 +12,5 @@ The Pi hosted a LBHP facial recognition module to open the door in case someone 
 Telegram APIs were used to send notifications to users in case someone unknown rang the bell.
 
 Another telegram bot had the functionality to control appliances like ACs and TVs using an IR sensor.
+
+**Tools Used** : Python, Telegram APIs, Raspberry Pi, IR & other IoT sensors. 
