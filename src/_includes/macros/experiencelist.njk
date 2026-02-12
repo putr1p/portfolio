@@ -11,6 +11,13 @@
                 Untitled
               {% endif %}
             </a>
+            <span class="experience-date">
+            {% if experience.data.start-date and experience.data.end-date %}
+               {{experience.data.start-date}}
+              -
+              {{experience.data.end-date}}
+            {% endif %}
+            </span>
             </h4>
             <h5>
             {% if experience.data.company %}

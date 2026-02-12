@@ -11,7 +11,10 @@ section: experience
       <span class="experience-card__company">{{ company }}</span>
     {% endif %}
 
-    
+    {% if start-date %}
+      <span class="experience-date"> {{start-date}}</span>
+    {% endif %}
+
 
   </h3>
   <hr/>
