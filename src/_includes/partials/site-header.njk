@@ -1,10 +1,12 @@
 <header class="site-header">
-  <div class="site-header__container">
-    <span class="site-header__logo-container">
-      <a class="site-header__logo" href="{{ '/' | url }}" aria-label="Logo">
-        {{ global.logo | svg | safe }}
-      </a>
-    </span>
+  <div class="site-header__container{% if not global.logo %} site-header__container--no-logo{% endif %}">
+    {% if global.logo %}
+      <span class="site-header__logo-container">
+        <a class="site-header__logo" href="{{ '/' | url }}" aria-label="Logo">
+          {{ global.logo | svg | safe }}
+        </a>
+      </span>
+    {% endif %}
     <button
       class="site-header__mobile-nav"
       data-drawer-trigger=""
@@ -17,6 +19,17 @@
     <nav class="site-header__nav">
       {% set navPages = collections.all | eleventyNavigation %}
       <ul class="site-header__items">
+        {% if not global.logo %}
+          <li class="site-header__item">
+            <a
+              class="site-header__link"
+              href="{{ '/' | url }}"
+              {% if "/" == page.url %} aria-current data-current="current item"{% endif %}
+            >
+              Home
+            </a>
+          </li>
+        {% endif %}
         {%- for entry in navPages %}
           <li class="site-header__item">
             <a

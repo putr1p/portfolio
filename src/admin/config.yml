@@ -39,7 +39,7 @@ collections:
               default: "dark",
               required: true
             }
-          - { label: "Logo (.svg)", name: "logo", widget: "image", required: true }
+          - { label: "Logo (.svg)", name: "logo", widget: "image", required: false }
           - { label: "Mobile Menu Icon (.svg)", name: "menu_icon", widget: "image", required: true }
           - { label: "Close Icon (.svg)", name: "close_icon", widget: "image", required: true }
 

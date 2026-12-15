@@ -31,6 +31,14 @@
   }
 }
 
+.site-header__container--no-logo {
+  justify-content: flex-end;
+
+  @media (min-width: 1024px) {
+    justify-content: center;
+  }
+}
+
 .site-header__logo-container {
   margin: 0;
   font-weight: 700;
