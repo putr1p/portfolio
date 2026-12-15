@@ -1,4 +1,4 @@
-const Image = require("@11ty/eleventy-img");
+const Image = require("@11ty/eleventy-img").default;
 
 async function imageShortcode(src, alt, sizes, classes, loading = "lazy") {
   // Remove leading slash if it exists

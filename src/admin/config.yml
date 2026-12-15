@@ -94,8 +94,8 @@ collections:
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Body", name: "body", widget: "markdown" }
       - { label: "Summary", name: "summary", widget: "text" }
-      - { label: "Start Date", name: "start-date", widget: "text" }
-      - { label: "End Date", name: "end-date", widget: "text" }
+      - { label: "Start Date", name: "start_date", widget: "text" }
+      - { label: "End Date", name: "end_date", widget: "text" }
       - {
           label: "Meta Description",
           name: "metaDescription",
@@ -200,8 +200,8 @@ collections:
           - { label: "Title", name: "title", widget: "string" }
           - { label: Subtitle, name: subtitle, widget: string, required: false }
           - { label: "Body", name: "body", widget: "markdown", required: false }
-          - { label: "Start Date", name: "start-date", widget: "text" }
-          - { label: "End Date", name: "end-date", widget: "text" }
+          - { label: "Start Date", name: "start_date", widget: "text" }
+          - { label: "End Date", name: "end_date", widget: "text" }
           - {
               label: "Meta Description",
               name: "metaDescription",

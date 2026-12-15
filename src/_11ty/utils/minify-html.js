@@ -1,9 +1,9 @@
-const htmlmin = require('html-minifier');
+const htmlmin = require('html-minifier-terser');
 
 // Minify HTML output
-module.exports = (content, outputPath) => {
+module.exports = async (content, outputPath) => {
   if (outputPath && outputPath.indexOf('.html') > -1) {
-    let minified = htmlmin.minify(content, {
+    let minified = await htmlmin.minify(content, {
       useShortDoctype: true,
       removeComments: true,
       collapseWhitespace: true,

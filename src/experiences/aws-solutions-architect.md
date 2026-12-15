@@ -3,8 +3,8 @@ title: Solutions Architect
 slug: aws-solutions-architect
 company: Amazon Web Services
 date: 2025-04-27T12:44:53.405Z
-start-date: 2023 July
-end-date: Current
+start_date: 2023 July
+end_date: Current
 summary: >-
   Customer facing role at AWS.  
 

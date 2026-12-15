@@ -11,14 +11,14 @@ section: experience
       <span class="experience-card__company">{{ company }}</span>
     {% endif %}
 
-    {% if start-date %}
-      <span class="experience-date"> {{start-date}}</span>
+    {% if start_date %}
+      <span class="experience-date"> {{start_date}}{% if end_date %} - {{end_date}}{% endif %}</span>
     {% endif %}
 
 
   </h3>
   <hr/>
-  {{ layoutContent | safe }}
+  {{ content | safe }}
   <nav>
     <a href="{{ '/experiences/' | url }}">← View All Experiences</a>
   </nav>

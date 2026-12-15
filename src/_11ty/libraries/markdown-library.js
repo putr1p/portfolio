@@ -1,6 +1,6 @@
 let markdownIt = require('markdown-it');
 let anchor = require('markdown-it-anchor');
-const Image = require('@11ty/eleventy-img');
+const Image = require('@11ty/eleventy-img').default;
 
 // Customize Markdown library and settings
 let markdown = markdownIt({
