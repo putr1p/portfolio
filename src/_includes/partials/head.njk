@@ -3,7 +3,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ renderData.title or title or metadata.title }}</title>
   <meta name="description" content="{{ metaDescription or renderData.metaDescription or summary or metadata.description }}">
-  <link rel="dns-prefetch" href="https://identity.netlify.com">
 
   {# Canonical URL #}
   <link rel="canonical" href="{{ canonical or (metadata.url + page.url) }}" />
@@ -11,10 +10,6 @@
   <meta property="og:title" content="{{ renderData.title or title or metadata.title }}" />
   <meta property="og:description" content="{{ metaDescription or renderData.metaDescription or summary or metadata.description }}" />
   <meta property="og:type" content="website" />
-
-
-  {# Third-party scripts #}
-  <script async src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
   {# Fonts #}
   <link rel="preconnect" href="https://fonts.googleapis.com">

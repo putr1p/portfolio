@@ -1,7 +1,7 @@
 {
   "name": "fernfolio-11ty-template",
   "version": "1.0.0",
-  "description": "The super simple portfolio template built with Eleventy and Netlify CMS",
+  "description": "Poojil Tripathi's portfolio and blog (putrip.blog), built with Eleventy",
   "scripts": {
     "start": "cross-env npm-run-all build:sass --parallel watch:*",
     "build": "cross-env npm-run-all build:sass build:scripts build:eleventy",
