@@ -6,9 +6,11 @@
   <link rel="dns-prefetch" href="https://identity.netlify.com">
 
   {# Canonical URL #}
-  {% if canonical %}
-    <link rel="canonical" href="{{ canonical }}" />
-  {% endif %}
+  <link rel="canonical" href="{{ canonical or (metadata.url + page.url) }}" />
+  <meta property="og:url" content="{{ canonical or (metadata.url + page.url) }}" />
+  <meta property="og:title" content="{{ renderData.title or title or metadata.title }}" />
+  <meta property="og:description" content="{{ metaDescription or renderData.metaDescription or summary or metadata.description }}" />
+  <meta property="og:type" content="website" />
 
 
   {# Third-party scripts #}
