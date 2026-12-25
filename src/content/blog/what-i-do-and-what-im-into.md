@@ -15,9 +15,9 @@ Before diving into technical posts, here is a quick snapshot of what I do, what 
 
 ## What I do
 
-I'm Poojil Tripathi, a computer engineer based in Austin, TX. Right now I work as a **Solutions Architect** on the Enterprise Greenfield team at AWS, helping customers design and optimize cloud architectures.
+I'm Poojil Tripathi, a computer engineer and **Solutions Architect at AWS** based in Austin, TX, helping customers design and optimize cloud architectures.
 
-A big part of what I focus on is **cybersecurity and data protection** — advising my team and customers on safeguarding data, reviewing AWS blog posts and repositories as a Content Security Guardian, and running security workshops and community sessions. I also co-author articles on the official AWS Security Blog (linked separately under [AWS Blogs](/blog/#aws-blogs)), including recent posts on AWS KMS key usage auditing and ACM's move away from email validation.
+A big part of what I focus on is **cybersecurity and data protection** — advising my team and customers on safeguarding data and running security workshops and community sessions. I also co-author articles on the official AWS Security Blog (linked separately under [AWS Blogs](/blog/#aws-blogs)), including recent posts on AWS KMS key usage auditing and ACM's move away from email validation.
 
 Earlier on, I worked as a full-stack developer building web applications, APIs, and serverless data pipelines with Java, Python, Angular, and AWS.
 
