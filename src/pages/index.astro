@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { ActionLink } from "@/components/ActionLink";
 import { ArticleCard } from "@/components/ArticleCard";
-import { EmptyState } from "@/components/EmptyState";
 import { ExperienceCard } from "@/components/ExperienceCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Separator } from "@/components/ui/separator";
@@ -16,9 +15,13 @@ const experiences = (await getCollection("experiences")).sort(
 const projects = (await getCollection("projects")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const allPosts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const personalPosts = allPosts
+  .filter((entry) => !entry.data.externalUrl)
   .slice(0, 3);
+const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
 ---
 
 <BaseLayout description={SITE.description}>
@@ -91,33 +94,66 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
       </div>
     </section>
 
-    <Separator />
+    {personalPosts.length > 0 && (
+      <>
+        <Separator />
 
-    <section class="flex flex-col gap-6">
-      <div class="flex items-center justify-between gap-4">
-        <h2 class="text-2xl font-semibold tracking-tight">Writing</h2>
-        <ActionLink href="/blog/" label="View all" variant="outline" size="sm" />
-      </div>
-      {posts.length > 0 ? (
-        <div class="flex flex-col gap-4">
-          {posts.map((entry) => (
-            <ArticleCard
-              id={entry.id}
-              title={entry.data.title}
-              dateLabel={formatMonthYear(entry.data.date)}
-              publication={entry.data.publication}
-              externalUrl={entry.data.externalUrl}
-              summary={entry.data.summary}
-              tags={entry.data.tags}
+        <section class="flex flex-col gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Writing</h2>
+            <ActionLink
+              href="/blog/"
+              label="View all"
+              variant="outline"
+              size="sm"
             />
-          ))}
-        </div>
-      ) : (
-        <EmptyState
-          title="No articles published yet"
-          description="Notes on cloud security, architecture, and embedded AI are on the way. Check back soon."
-        />
-      )}
-    </section>
+          </div>
+          <div class="flex flex-col gap-4">
+            {personalPosts.map((entry) => (
+              <ArticleCard
+                id={entry.id}
+                title={entry.data.title}
+                dateLabel={formatMonthYear(entry.data.date)}
+                publication={entry.data.publication}
+                externalUrl={entry.data.externalUrl}
+                summary={entry.data.summary}
+                tags={entry.data.tags}
+              />
+            ))}
+          </div>
+        </section>
+      </>
+    )}
+
+    {awsBlogs.length > 0 && (
+      <>
+        <Separator />
+
+        <section class="flex flex-col gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-2xl font-semibold tracking-tight">AWS Blogs</h2>
+            <ActionLink
+              href="/blog/#aws-blogs"
+              label="View all"
+              variant="outline"
+              size="sm"
+            />
+          </div>
+          <div class="flex flex-col gap-4">
+            {awsBlogs.map((entry) => (
+              <ArticleCard
+                id={entry.id}
+                title={entry.data.title}
+                dateLabel={formatMonthYear(entry.data.date)}
+                publication={entry.data.publication}
+                externalUrl={entry.data.externalUrl}
+                summary={entry.data.summary}
+                tags={entry.data.tags}
+              />
+            ))}
+          </div>
+        </section>
+      </>
+    )}
   </div>
 </BaseLayout>

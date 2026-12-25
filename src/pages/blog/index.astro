@@ -6,28 +6,62 @@ import { EmptyState } from "@/components/EmptyState";
 import { Separator } from "@/components/ui/separator";
 import { formatMonthYear } from "@/lib/format";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+const allPosts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
+const personalPosts = allPosts.filter((entry) => !entry.data.externalUrl);
+const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
 ---
 
 <BaseLayout
   title="Blog"
-  description="Technical articles and notes by Poojil Tripathi on cloud security, software engineering, and embedded AI."
+  description="Personal writing and AWS Security Blog articles co-authored by Poojil Tripathi."
 >
   <div class="flex flex-col gap-10">
     <header class="flex flex-col gap-3">
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Articles</h1>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Blog</h1>
       <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Notes on cloud security, engineering, and what I&apos;m exploring.
+        Personal writing and articles co-authored on the AWS Security Blog.
       </p>
     </header>
 
     <Separator />
 
-    {posts.length > 0 ? (
+    <section id="posts" class="flex flex-col gap-6 scroll-mt-20">
+      <h2 class="text-2xl font-semibold tracking-tight">Posts</h2>
+      {personalPosts.length > 0 ? (
+        <div class="flex flex-col gap-4">
+          {personalPosts.map((entry) => (
+            <ArticleCard
+              id={entry.id}
+              title={entry.data.title}
+              dateLabel={formatMonthYear(entry.data.date)}
+              publication={entry.data.publication}
+              externalUrl={entry.data.externalUrl}
+              summary={entry.data.summary}
+              tags={entry.data.tags}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No personal posts yet"
+          description="Original notes on cloud security, engineering, and embedded AI are coming soon."
+        />
+      )}
+    </section>
+
+    <Separator />
+
+    <section id="aws-blogs" class="flex flex-col gap-6 scroll-mt-20">
+      <div class="flex flex-col gap-2">
+        <h2 class="text-2xl font-semibold tracking-tight">AWS Blogs</h2>
+        <p class="text-sm text-muted-foreground">
+          Articles co-authored on the official AWS Security Blog.
+        </p>
+      </div>
       <div class="flex flex-col gap-4">
-        {posts.map((entry) => (
+        {awsBlogs.map((entry) => (
           <ArticleCard
             id={entry.id}
             title={entry.data.title}
@@ -39,13 +73,6 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
           />
         ))}
       </div>
-    ) : (
-      <EmptyState
-        title="No articles published yet"
-        description="Notes on cloud security, architecture, and embedded AI are on the way. Check back soon."
-        actionLabel="Back to home"
-        actionHref="/"
-      />
-    )}
+    </section>
   </div>
 </BaseLayout>
