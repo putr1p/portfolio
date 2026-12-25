@@ -16,7 +16,7 @@ const QUICK_FACTS = [
   { label: "Role", value: "Solutions Architect, AWS" },
   { label: "Location", value: "Austin, TX" },
   { label: "Focus", value: "Cloud Architecture, Security & Data Protection" },
-  { label: "Exploring", value: "AI on embedded hardware" },
+  { label: "Exploring", value: "Playing with AI agents" },
 ] as const;
 
 export function QuickFactsCard() {
