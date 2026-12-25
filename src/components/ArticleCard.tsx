@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -15,6 +16,8 @@ interface ArticleCardProps {
   id: string;
   title: string;
   dateLabel: string;
+  publication?: string;
+  externalUrl?: string;
   summary?: string;
   tags: string[];
 }
@@ -23,9 +26,18 @@ export function ArticleCard({
   id,
   title,
   dateLabel,
+  publication,
+  externalUrl,
   summary,
   tags,
 }: ArticleCardProps) {
+  const href = externalUrl ?? `/blog/${id}/`;
+  const ctaLabel = externalUrl
+    ? publication
+      ? `Read on ${publication}`
+      : "Read article"
+    : "Read article";
+
   return (
     <Card className="transition-colors hover:ring-foreground/25">
       <CardHeader>
@@ -33,6 +45,11 @@ export function ArticleCard({
         <CardDescription className="font-mono text-xs">
           {dateLabel}
         </CardDescription>
+        {publication && (
+          <CardAction>
+            <Badge variant="secondary">{publication}</Badge>
+          </CardAction>
+        )}
       </CardHeader>
 
       {(summary || tags.length > 0) && (
@@ -56,10 +73,17 @@ export function ArticleCard({
 
       <CardFooter>
         <Button variant="ghost" size="sm" asChild>
-          <a href={`/blog/${id}/`}>
-            Read article
-            <ArrowUpRightIcon data-icon="inline-end" />
-          </a>
+          {externalUrl ? (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {ctaLabel}
+              <ArrowUpRightIcon data-icon="inline-end" />
+            </a>
+          ) : (
+            <a href={href}>
+              {ctaLabel}
+              <ArrowUpRightIcon data-icon="inline-end" />
+            </a>
+          )}
         </Button>
       </CardFooter>
     </Card>

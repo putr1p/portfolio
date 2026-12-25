@@ -7,7 +7,10 @@ import { Separator } from "@/components/ui/separator";
 import { formatMonthYear } from "@/lib/format";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("blog", ({ data }) => !data.draft);
+  const entries = await getCollection(
+    "blog",
+    ({ data }) => !data.draft && !data.externalUrl
+  );
   return entries.map((entry) => ({
     params: { id: entry.id },
     props: { entry },

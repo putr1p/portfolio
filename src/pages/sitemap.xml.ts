@@ -38,7 +38,10 @@ export const GET: APIRoute = async () => {
     });
   }
 
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  const posts = await getCollection(
+    "blog",
+    ({ data }) => !data.draft && !data.externalUrl
+  );
   for (const post of posts) {
     entries.push({
       loc: new URL(`/blog/${post.id}/`, SITE.url).toString(),
