@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ArticleCard } from "@/components/ArticleCard";
+import { EmptyState } from "@/components/EmptyState";
+import { Separator } from "@/components/ui/separator";
+import { formatMonthYear } from "@/lib/format";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<BaseLayout
+  title="Blog"
+  description="Technical articles and notes by Poojil Tripathi on cloud security, software engineering, and embedded AI."
+>
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-3">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Articles</h1>
+      <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+        Notes on cloud security, engineering, and what I&apos;m exploring.
+      </p>
+    </header>
+
+    <Separator />
+
+    {posts.length > 0 ? (
+      <div class="flex flex-col gap-4">
+        {posts.map((entry) => (
+          <ArticleCard
+            id={entry.id}
+            title={entry.data.title}
+            dateLabel={formatMonthYear(entry.data.date)}
+            summary={entry.data.summary}
+            tags={entry.data.tags}
+          />
+        ))}
+      </div>
+    ) : (
+      <EmptyState
+        title="No articles published yet"
+        description="Notes on cloud security, architecture, and embedded AI are on the way. Check back soon."
+        actionLabel="Back to home"
+        actionHref="/"
+      />
+    )}
+  </div>
+</BaseLayout>

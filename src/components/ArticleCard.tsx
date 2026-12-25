@@ -1,0 +1,67 @@
+import { ArrowUpRightIcon } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+interface ArticleCardProps {
+  id: string;
+  title: string;
+  dateLabel: string;
+  summary?: string;
+  tags: string[];
+}
+
+export function ArticleCard({
+  id,
+  title,
+  dateLabel,
+  summary,
+  tags,
+}: ArticleCardProps) {
+  return (
+    <Card className="transition-colors hover:ring-foreground/25">
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription className="font-mono text-xs">
+          {dateLabel}
+        </CardDescription>
+      </CardHeader>
+
+      {(summary || tags.length > 0) && (
+        <CardContent className="flex flex-col gap-3">
+          {summary && (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {summary}
+            </p>
+          )}
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <Badge key={tag} variant="outline">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      )}
+
+      <CardFooter>
+        <Button variant="ghost" size="sm" asChild>
+          <a href={`/blog/${id}/`}>
+            Read article
+            <ArrowUpRightIcon data-icon="inline-end" />
+          </a>
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}

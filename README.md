@@ -2,8 +2,7 @@
 
 Personal portfolio and blog of Poojil Tripathi, live at **https://putrip.blog**.
 
-Built with [Eleventy](https://www.11ty.dev/) and hosted on Netlify. Content lives in Markdown/JSON
-files under `src/` and is edited directly in the repo (no CMS).
+Built with [Astro](https://astro.build/), React, Tailwind CSS v4, and [shadcn/ui](https://ui.shadcn.com/) (`radix-nova` preset, monochrome neutral palette), hosted on Netlify.
 
 ## Local development
 
@@ -11,20 +10,33 @@ Requires Node 22 (see `.nvmrc`).
 
 ```sh
 npm install
-npm start        # dev server with hot reload at http://localhost:8080
-npm run build    # production build into _site/
+npm run dev        # dev server at http://localhost:4321
+npm run typecheck  # run Astro + TypeScript checks
+npm run build      # production build into dist/
+npm run preview    # preview the built site locally
 ```
+
+## Adding shadcn/ui components
+
+```sh
+npx shadcn@latest add <component>
+```
+
+Components are installed directly into `src/components/ui/` and configured via `components.json`.
 
 ## Where things live
 
-- `src/_data/` – site-wide settings (`global.json`, `metadata.json`, `home.json`)
-- `src/pages/` – top-level pages (about, contact, blog, projects, experiences)
-- `src/posts/` – blog posts
-- `src/projects/` – project entries
-- `src/experiences/` – work experience entries
+- `src/data/site.ts` – site metadata, hero copy, navigation items, and social links
+- `src/content.config.ts` – Zod schemas for content collections
+- `src/content/experiences/` – work experience entries (Markdown)
+- `src/content/projects/` – project entries (Markdown)
+- `src/content/blog/` – blog posts (Markdown)
+- `src/components/` – React/Astro UI components (`src/components/ui/` holds shadcn/ui primitives)
+- `src/pages/` – routes, `sitemap.xml.ts`, and `robots.txt.ts`
+- `public/` – favicons and Open Graph preview image
 
-Pushing to `main` triggers a Netlify deploy.
+> **Note:** `netlify.toml` enforces a hash-based Content Security Policy. If you change the inline theme script in `src/layouts/BaseLayout.astro`, update the `sha256-...` hash in `netlify.toml`.
 
-## Credit
+## Deployment
 
-Based on the [fernfolio](https://github.com/TylerMRoderick/fernfolio-11ty-template) Eleventy template.
+Hosted on Netlify (`publish = "dist"`, `command = "npm run build"`). Pushing to `main` deploys to production.

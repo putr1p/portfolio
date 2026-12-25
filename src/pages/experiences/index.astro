@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ExperienceCard } from "@/components/ExperienceCard";
+import { Separator } from "@/components/ui/separator";
+
+const experiences = (await getCollection("experiences")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<BaseLayout
+  title="Experiences"
+  description="Poojil Tripathi's professional experience in cloud architecture, security, and full-stack development."
+>
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-3">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        Experiences
+      </h1>
+      <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+        Roles I&apos;ve held across cloud architecture, security, and full-stack
+        engineering.
+      </p>
+    </header>
+
+    <Separator />
+
+    <div class="flex flex-col gap-4">
+      {experiences.map((entry) => (
+        <ExperienceCard
+          id={entry.id}
+          title={entry.data.title}
+          company={entry.data.company}
+          startDate={entry.data.startDate}
+          endDate={entry.data.endDate}
+          summary={entry.data.summary}
+          tags={entry.data.tags}
+        />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

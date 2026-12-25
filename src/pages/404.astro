@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { EmptyState } from "@/components/EmptyState";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you requested could not be found."
+>
+  <div class="py-12">
+    <EmptyState
+      icon="not-found"
+      title="404 — Page not found"
+      description="Uh oh, the resource you requested isn't here."
+      actionLabel="Back to home"
+      actionHref="/"
+    />
+  </div>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { AboutCards } from "@/components/AboutCards";
+import { Separator } from "@/components/ui/separator";
+---
+
+<BaseLayout
+  title="About"
+  description="About Poojil Tripathi — Solutions Architect at AWS focused on cloud architecture, cybersecurity, data protection, and embedded AI."
+>
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-3">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">About Me</h1>
+      <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+        I&apos;m Poojil Tripathi, a computer engineer who loves to code and security.
+      </p>
+    </header>
+
+    <Separator />
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-xl font-semibold tracking-tight">What do I do?</h2>
+      <div class="flex max-w-2xl flex-col gap-4 text-base leading-relaxed text-muted-foreground">
+        <p>
+          Currently, I work as a Solutions Architect at AWS with the Enterprise
+          Greenfield team, helping customers design and optimize their cloud
+          solutions. I also specialize in security initiatives, advising both my
+          team and customers on data protection best practices.
+        </p>
+        <p>
+          I&apos;m interested in Cybersecurity and am constantly trying to learn
+          new things about the industry. Most recently, AI and how to get AI
+          models running on embedded systems and hardware with limited
+          capabilities has been my interest area.
+        </p>
+      </div>
+    </section>
+
+    <AboutCards />
+  </div>
+</BaseLayout>

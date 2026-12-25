@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ProjectCard } from "@/components/ProjectCard";
+import { Separator } from "@/components/ui/separator";
+import { formatMonthYear } from "@/lib/format";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<BaseLayout
+  title="Projects"
+  description="Engineering and security projects built by Poojil Tripathi."
+>
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-3">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Projects</h1>
+      <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+        Selected engineering and security projects I&apos;ve built.
+      </p>
+    </header>
+
+    <Separator />
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {projects.map((entry) => (
+        <ProjectCard
+          id={entry.id}
+          title={entry.data.title}
+          dateLabel={formatMonthYear(entry.data.date)}
+          summary={entry.data.summary}
+          tags={entry.data.tags}
+        />
+      ))}
+    </div>
+  </div>
+</BaseLayout>
