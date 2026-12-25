@@ -30,7 +30,7 @@ const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
     <section id="posts" class="flex flex-col gap-6 scroll-mt-20">
       <h2 class="text-2xl font-semibold tracking-tight">Posts</h2>
       {personalPosts.length > 0 ? (
-        <div class="flex flex-col gap-4">
+        <div class="grid gap-4 lg:grid-cols-2">
           {personalPosts.map((entry) => (
             <ArticleCard
               id={entry.id}
@@ -60,7 +60,7 @@ const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
           Articles co-authored on the official AWS Security Blog.
         </p>
       </div>
-      <div class="flex flex-col gap-4">
+      <div class="grid gap-4 lg:grid-cols-2">
         {awsBlogs.map((entry) => (
           <ArticleCard
             id={entry.id}

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { AboutCards } from "@/components/AboutCards";
+import { AboutSideCards, SocialsSection } from "@/components/AboutCards";
 import { Separator } from "@/components/ui/separator";
 ---
 
@@ -18,24 +18,34 @@ import { Separator } from "@/components/ui/separator";
 
     <Separator />
 
-    <section class="flex flex-col gap-4">
-      <h2 class="text-xl font-semibold tracking-tight">What do I do?</h2>
-      <div class="flex max-w-2xl flex-col gap-4 text-base leading-relaxed text-muted-foreground">
-        <p>
-          Currently, I work as a Solutions Architect at AWS based in Austin, TX,
-          helping customers design and optimize their cloud solutions. I also
-          specialize in security initiatives, advising both my team and
-          customers on data protection best practices.
-        </p>
-        <p>
-          I&apos;m interested in Cybersecurity and am constantly trying to learn
-          new things about the industry. Most recently, AI and how to get AI
-          models running on embedded systems and hardware with limited
-          capabilities has been my interest area.
-        </p>
-      </div>
-    </section>
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="flex flex-col gap-8 lg:col-span-7">
+        <section class="flex flex-col gap-4">
+          <h2 class="text-xl font-semibold tracking-tight">What do I do?</h2>
+          <div class="flex max-w-[65ch] flex-col gap-4 text-base leading-relaxed text-muted-foreground">
+            <p>
+              Currently, I work as a Solutions Architect at AWS based in Austin,
+              TX, helping customers design and optimize their cloud solutions. I
+              also specialize in security initiatives, advising both my team and
+              customers on data protection best practices.
+            </p>
+            <p>
+              I&apos;m interested in Cybersecurity and am constantly trying to
+              learn new things about the industry. Most recently, AI and how to
+              get AI models running on embedded systems and hardware with
+              limited capabilities has been my interest area.
+            </p>
+          </div>
+        </section>
 
-    <AboutCards />
+        <Separator />
+
+        <SocialsSection />
+      </div>
+
+      <div class="lg:col-span-5">
+        <AboutSideCards />
+      </div>
+    </div>
   </div>
 </BaseLayout>

@@ -5,6 +5,7 @@ import { ActionLink } from "@/components/ActionLink";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ExperienceCard } from "@/components/ExperienceCard";
 import { ProjectCard } from "@/components/ProjectCard";
+import { QuickFactsCard } from "@/components/QuickFactsCard";
 import { Separator } from "@/components/ui/separator";
 import { HOME, SITE } from "@/data/site";
 import { formatMonthYear } from "@/lib/format";
@@ -26,19 +27,25 @@ const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
 
 <BaseLayout description={SITE.description}>
   <div class="flex flex-col gap-16">
-    <section class="flex flex-col items-start gap-6">
-      <p class="font-mono text-sm text-muted-foreground">{HOME.eyebrow}</p>
-      <div class="flex flex-col gap-4">
-        <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          {HOME.title}
-        </h1>
-        <p class="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {HOME.bio}
-        </p>
+    <section class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <div class="flex flex-col items-start gap-6 lg:col-span-7 xl:col-span-8">
+        <p class="font-mono text-sm text-muted-foreground">{HOME.eyebrow}</p>
+        <div class="flex flex-col gap-4">
+          <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            {HOME.title}
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {HOME.bio}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <ActionLink href="/contact/" label="Get in touch" arrow="end" />
+          <ActionLink href="/about/" label="About me" variant="outline" />
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <ActionLink href="/contact/" label="Get in touch" arrow="end" />
-        <ActionLink href="/about/" label="About me" variant="outline" />
+
+      <div class="lg:col-span-5 xl:col-span-4">
+        <QuickFactsCard />
       </div>
     </section>
 
@@ -54,7 +61,7 @@ const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
           size="sm"
         />
       </div>
-      <div class="flex flex-col gap-4">
+      <div class="grid gap-4 lg:grid-cols-2">
         {experiences.map((entry) => (
           <ExperienceCard
             id={entry.id}
@@ -108,7 +115,7 @@ const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
               size="sm"
             />
           </div>
-          <div class="flex flex-col gap-4">
+          <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {personalPosts.map((entry) => (
               <ArticleCard
                 id={entry.id}
@@ -139,7 +146,7 @@ const awsBlogs = allPosts.filter((entry) => Boolean(entry.data.externalUrl));
               size="sm"
             />
           </div>
-          <div class="flex flex-col gap-4">
+          <div class="grid gap-4 lg:grid-cols-2">
             {awsBlogs.map((entry) => (
               <ArticleCard
                 id={entry.id}

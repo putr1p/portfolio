@@ -33,36 +33,38 @@ const isCurrent = entry.data.endDate.toLowerCase() === "current";
       />
     </div>
 
-    <header class="flex flex-col gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {entry.data.title}
-        </h1>
-        {isCurrent && <Badge variant="secondary">Current</Badge>}
-      </div>
-      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-        <span class="font-medium text-foreground">{entry.data.company}</span>
-        <span aria-hidden="true">·</span>
-        <span class="font-mono text-xs">
-          {entry.data.startDate} — {entry.data.endDate}
-        </span>
-      </div>
-      <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
-        {entry.data.summary}
-      </p>
-      {entry.data.tags.length > 0 && (
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          {entry.data.tags.map((tag) => (
-            <Badge variant="outline">{tag}</Badge>
-          ))}
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <header class="flex flex-col gap-3 lg:sticky lg:top-24 lg:col-span-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+            {entry.data.title}
+          </h1>
+          {isCurrent && <Badge variant="secondary">Current</Badge>}
         </div>
-      )}
-    </header>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+          <span class="font-medium text-foreground">{entry.data.company}</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-mono text-xs">
+            {entry.data.startDate} — {entry.data.endDate}
+          </span>
+        </div>
+        <p class="text-base leading-relaxed text-muted-foreground">
+          {entry.data.summary}
+        </p>
+        {entry.data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            {entry.data.tags.map((tag) => (
+              <Badge variant="outline">{tag}</Badge>
+            ))}
+          </div>
+        )}
+      </header>
 
-    <Separator />
+      <Separator className="lg:hidden" />
 
-    <div class="prose prose-neutral max-w-none dark:prose-invert">
-      <Content />
+      <div class="prose prose-neutral max-w-[70ch] dark:prose-invert lg:col-span-8">
+        <Content />
+      </div>
     </div>
   </article>
 </BaseLayout>

@@ -13,7 +13,7 @@ export function SiteFooter({ year }: SiteFooterProps) {
   return (
     <footer className="mt-auto">
       <Separator />
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-start justify-between gap-4 px-6 py-8 sm:flex-row sm:items-center">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start justify-between gap-4 px-6 py-8 sm:flex-row sm:items-center lg:px-10">
         <p className="text-sm text-muted-foreground">
           © {year} {SITE.name} · Built with{" "}
           <a

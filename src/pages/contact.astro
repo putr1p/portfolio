@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SocialsSection } from "@/components/AboutCards";
 import { ContactForm } from "@/components/ContactForm";
 import { Separator } from "@/components/ui/separator";
 ---
@@ -8,18 +9,24 @@ import { Separator } from "@/components/ui/separator";
   title="Contact"
   description="Get in touch with Poojil Tripathi — send a message about cloud architecture, security, or software engineering."
 >
-  <div class="flex flex-col gap-10">
-    <header class="flex flex-col gap-3">
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
-        Get in touch
-      </h1>
-      <p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Have a question, idea, or just want to say hello? Send me a note.
-      </p>
-    </header>
+  <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+    <div class="flex flex-col gap-6 lg:col-span-5">
+      <header class="flex flex-col gap-3">
+        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Get in touch
+        </h1>
+        <p class="max-w-md text-base leading-relaxed text-muted-foreground">
+          Have a question, idea, or just want to say hello? Send me a note.
+        </p>
+      </header>
 
-    <Separator />
+      <Separator />
 
-    <ContactForm client:load />
+      <SocialsSection />
+    </div>
+
+    <div class="lg:col-span-7">
+      <ContactForm client:load />
+    </div>
   </div>
 </BaseLayout>

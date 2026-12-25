@@ -34,37 +34,39 @@ export function ExperienceCard({
   const isCurrent = endDate.toLowerCase() === "current";
 
   return (
-    <Card className="transition-colors hover:ring-foreground/25">
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span>{company}</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono text-xs">
-            {startDate} — {endDate}
-          </span>
-        </CardDescription>
-        {isCurrent && (
-          <CardAction>
-            <Badge variant="secondary">Current</Badge>
-          </CardAction>
-        )}
-      </CardHeader>
+    <Card className="h-full justify-between transition-colors hover:ring-foreground/25">
+      <div className="flex flex-col gap-(--card-spacing)">
+        <CardHeader>
+          <CardTitle>{title}</CardTitle>
+          <CardDescription className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{company}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono text-xs">
+              {startDate} — {endDate}
+            </span>
+          </CardDescription>
+          {isCurrent && (
+            <CardAction>
+              <Badge variant="secondary">Current</Badge>
+            </CardAction>
+          )}
+        </CardHeader>
 
-      <CardContent className="flex flex-col gap-3">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {summary}
-        </p>
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <Badge key={tag} variant="outline">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </CardContent>
+        <CardContent className="flex flex-col gap-3">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {summary}
+          </p>
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <Badge key={tag} variant="outline">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </div>
 
       <CardFooter>
         <Button variant="ghost" size="sm" asChild>
