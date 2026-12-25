@@ -10,5 +10,5 @@ tags:
   - Cloud Architecture
   - Security
 ---
-* **Customer Calls**: Conduct customer calls to discuss AWS services, provide architectural guidance, and onboard customers via Immersion Days and workshops. Build relationships with enterprise clients, ensuring successful workload deployment on AWS by setting up recurring technical check-ins.
+* **Customer Calls**: Conduct customer calls to discuss AWS services, provide architectural guidance, and onboard customers via Immersion Days and workshops. Build relationships with customers, ensuring successful workload deployment on AWS by setting up recurring technical check-ins.
 * **Security Technical Field Community**: Assisting customers with security inquiries, guiding them to best practices and hosting security workshops/events.
