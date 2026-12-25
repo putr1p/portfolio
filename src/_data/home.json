@@ -1,6 +1,4 @@
 {
   "title": "Poojil Tripathi",
-  "image": "/src/assets/img/profile_photo.jpg",
-  "image_alt": "Me having fun in Dubai",
-  "body": "Computer engineer focused on cybersecurity, generative AI, and software development. I enjoy creating secure, intelligent systems that push the boundaries of technology and solve real-world problems."
+  "body": "Solutions Architect at AWS and computer engineer focused on cloud architecture, cybersecurity, and data protection. Lately exploring how to run AI models on resource-constrained embedded hardware."
 }

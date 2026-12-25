@@ -4,10 +4,8 @@ layout: contact.njk
 title: Get in touch
 date: 2025-04-26
 permalink: /contact/index.html
-metaDescription: This is a sample meta description. If one is not present in
-  your page/post's front matter, the default metadata.desciption will be used
-  instead.
-subtitle: Contact Subtitle
+metaDescription: Get in touch with Poojil Tripathi — send a message about cloud architecture, security, or software engineering.
+subtitle: Have a question, idea, or just want to say hello? Send me a note.
 eleventyNavigation:
   key: Contact
   order: 4

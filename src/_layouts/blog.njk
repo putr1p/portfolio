@@ -5,15 +5,22 @@ permalink: /blog/index.html
 ---
 <div class="page-container">
   <h1>{{title}}</h1>
+  {% if subtitle %}
+    <p>{{ subtitle }}</p>
+  {% endif %}
   {{ content | safe }}
 	<hr/>
 
   {# Article List #}
   {% from "macros/articlelist.njk" import articlelist %}
-  {{ articlelist(
-    articles = pagination.items | reverse,
-    show_tags = true
-  ) }}
+  {% if pagination.items and pagination.items.length %}
+    {{ articlelist(
+      articles = pagination.items | reverse,
+      show_tags = true
+    ) }}
+  {% else %}
+    <p class="empty-state">No articles published yet. Check back soon.</p>
+  {% endif %}
 
   {# Pagination #}
   {% include 'partials/pagination.njk' %}

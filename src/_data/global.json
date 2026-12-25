@@ -5,5 +5,19 @@
   "enable_theme_switch": true,
   "switch_theme_icon": "src/assets/img/icon-sun.svg",
   "default_theme": "dark",
-  "use_system_theme": true
+  "use_system_theme": true,
+  "socials": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/putr1p"
+    },
+    {
+      "name": "LinkedIn",
+      "url": ""
+    },
+    {
+      "name": "Twitter",
+      "url": ""
+    }
+  ]
 }

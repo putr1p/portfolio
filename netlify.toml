@@ -2,31 +2,12 @@
   publish = "_site"
   command = "npm run build"
 
-# REDIRECT and HEADERS examples
-
-# Redirect rule example
-# For more information see:- https://www.netlify.com/docs/netlify-toml-reference/
-
-#[[redirects]]
-#  from = "/*"
-#  to = "/blog/:splat"
-
-# The default HTTP status code is 301, but you can define a different one e.g.
-# status = 302
-
-# Headers rule example
-# For more information see:- https://www.netlify.com/docs/netlify-toml-reference/
-
-#[[headers]]
-#   Define which paths this specific [[headers]] block will cover.
-#   for = "/*"
-
-#[headers.values]
-#   X-Frame-Options = "DENY"
-#   X-XSS-Protection = "1; mode=block"
-#   Content-Security-Policy = "frame-ancestors https://www.facebook.com"
-
-# Redirects and headers are GLOBAL for all builds – they do not get scoped to
-# contexts no matter where you define them in the file.
-# For context-specific rules, use _headers or _redirects files, which are
-# applied on a PER-DEPLOY basis.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4IhcOvVcyXHoHKuGeLBzxqypQeok3PEX+tTSuRRYAZ4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"

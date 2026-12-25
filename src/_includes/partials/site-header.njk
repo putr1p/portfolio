@@ -24,7 +24,7 @@
             <a
               class="site-header__link"
               href="{{ '/' | url }}"
-              {% if "/" == page.url %} aria-current data-current="current item"{% endif %}
+              {% if "/" == page.url %} aria-current="page" data-current="current item"{% endif %}
             >
               Home
             </a>
@@ -35,7 +35,7 @@
             <a
               class="site-header__link"
               href="{{ entry.url | url }}"
-              {% if entry.url == page.url %} aria-current data-current="current item"{% endif %}
+              {% if entry.url == page.url %} aria-current="page" data-current="current item"{% endif %}
             >
               {{ entry.title }}
             </a>
@@ -44,7 +44,7 @@
 
         {% if global.enable_theme_switch %}
           <li class="site-header__item">
-            <button class="site-header__link site-header__link--theme-switch" data-theme-switch>
+            <button type="button" class="site-header__link site-header__link--theme-switch" data-theme-switch aria-label="Toggle color theme">
               {{ global.switch_theme_icon | svg | safe }}
             </button>
           </li>

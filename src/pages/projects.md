@@ -3,8 +3,8 @@ layout: projects.njk
 title: Projects
 date: 2025-04-26
 permalink: /projects/index.html
-metaDescription: A sample Projects page
-subtitle: This is the page where all projects will live
+metaDescription: Engineering and security projects built by Poojil Tripathi.
+subtitle: Selected engineering and security projects I've built.
 emoji: 💻
 eleventyNavigation:
   key: Projects

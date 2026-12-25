@@ -38,4 +38,10 @@ I 'm interested in Cybersecurity and am constantly trying to learn new things ab
 
 ### Socials
 
-(coming soon)
+<ul>
+{%- for social in global.socials -%}
+{%- if social.url %}
+<li><a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.name }}</a></li>
+{%- endif -%}
+{%- endfor %}
+</ul>
