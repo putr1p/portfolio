@@ -35,7 +35,7 @@ I want this blog to stay practical, honest, and approachable — closer to worki
 
 Expect posts across a few recurring areas:
 
-- **Experiments with AI:** Running small AI models on resource-constrained embedded hardware, plus practical tests with AI coding agents (starting with how I used them to rebuild this site).
+- **Experiments with AI:** Playing around with AI agents and seeing what actually works in practice (starting with how I used them to rebuild this site).
 - **Cloud security & data protection:** Bite-sized takeaways on helping developers adopt security best practices without turning security into a wall of checklists.
 - **Side projects & occasional detours:** Engineering builds I tinker with and the occasional Cricket or F1 data analysis rabbit hole.
 

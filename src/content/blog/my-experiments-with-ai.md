@@ -1,11 +1,11 @@
 ---
 title: "My Experiments with AI"
 date: 2026-12-25
-summary: "A running log of hands-on AI experiments — starting with rebuilding this site using AI coding agents and exploring AI on resource-constrained hardware."
+summary: "A running log of hands-on experiments playing with AI agents — starting with rebuilding this site."
 tags:
   - AI
   - Coding Agents
-  - Embedded AI
+  - AI Agents
 draft: true
 ---
 
@@ -24,9 +24,9 @@ Here is what that experiment covered:
 
 **Biggest takeaway so far:** Coding agents work best when they have a fast, objective feedback loop. Letting the build, typechecker, CSP hash check, and headless browser catch issues beats guessing by eye every time.
 
-## Running AI on Resource-Constrained Hardware
+## Playing with AI Agents
 
-<!-- Add notes on specific boards, models, quantization, memory/latency numbers, and what surprised you. -->
+<!-- Add notes on agent workflows, tools, and what surprised you. -->
 
 ## Other Experiments & Takeaways
 
