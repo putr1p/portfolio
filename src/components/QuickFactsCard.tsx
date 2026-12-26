@@ -15,7 +15,7 @@ import { getActiveSocials } from "@/data/site";
 const QUICK_FACTS = [
   { label: "Role", value: "Solutions Architect, AWS" },
   { label: "Location", value: "Austin, TX" },
-  { label: "Focus", value: "Cloud Architecture, Security & Data Protection" },
+  { label: "Focus", value: "Security & AI on AWS (Technical Sales)" },
   { label: "Exploring", value: "Playing with AI agents" },
 ] as const;
 

@@ -4,11 +4,12 @@ company: Amazon Web Services
 date: 2025-04-27T12:44:53.405Z
 startDate: "2023 July"
 endDate: "Current"
-summary: "Customer facing role at AWS."
+summary: "Technical sales role helping customers with security and AI on AWS across pre-sales and post-sales."
 tags:
   - AWS
-  - Cloud Architecture
   - Security
+  - AI
+  - Technical Sales
 ---
-* **Customer Calls**: Conduct customer calls to discuss AWS services, provide architectural guidance, and onboard customers via Immersion Days and workshops. Build relationships with customers, ensuring successful workload deployment on AWS by setting up recurring technical check-ins.
-* **Security Technical Field Community**: Assisting customers with security inquiries, guiding them to best practices and hosting security workshops/events.
+* **Full sales cycle support**: Work with customers across pre-sales and post-sales, covering architecture reviews, technical evaluations, workshops, and ongoing check-ins as workloads go live.
+* **Security and AI on AWS**: Help customers design secure workloads on AWS, work through security and data protection questions, and evaluate practical AI architectures.

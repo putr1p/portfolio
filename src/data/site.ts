@@ -4,14 +4,14 @@ export const SITE = {
   titleTemplate: "%s — Poojil Tripathi",
   url: "https://putrip.blog",
   description:
-    "Solutions Architect at AWS and computer engineer focused on cloud architecture, cybersecurity, data protection, and AI agents.",
+    "Poojil Tripathi, Solutions Architect at AWS working in technical sales on security and AI.",
   repoUrl: "https://github.com/putr1p/portfolio",
 } as const;
 
 export const HOME = {
   eyebrow: "Solutions Architect · AWS",
   title: "Poojil Tripathi",
-  bio: "Solutions Architect at AWS and computer engineer focused on cloud architecture, cybersecurity, and data protection. Lately I've mostly been playing with AI agents.",
+  bio: "I work in technical sales as a Solutions Architect at AWS, helping customers with security and AI across pre-sales and post-sales. Outside of work, I've mostly been playing with AI agents.",
 } as const;
 
 export const NAV_ITEMS = [
